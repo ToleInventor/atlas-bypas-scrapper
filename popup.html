@@ -7,52 +7,25 @@
   <style>
     :root { color-scheme:light; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:#18181b; background:#fafafa; }
     * { box-sizing:border-box; }
-    body { width:380px; margin:0; padding:16px; }
+    body { width:320px; margin:0; padding:16px; }
     h1 { margin:0; font-size:18px; }
     p { margin:6px 0 12px; color:#52525b; }
-    label { display:block; margin:12px 0 5px; font-weight:600; font-size:12px; }
-    input { width:100%; padding:9px 10px; border:1px solid #d4d4d8; border-radius:7px; background:#fff; font:inherit; }
-    button { border:1px solid #d4d4d8; border-radius:7px; background:white; padding:9px 11px; font:inherit; font-weight:600; cursor:pointer; }
+    button { width:100%; border:1px solid #18181b; border-radius:7px; background:#18181b; color:#fff; padding:10px 12px; font:inherit; font-weight:600; cursor:pointer; }
     button:disabled { opacity:.5; cursor:not-allowed; }
-    button.primary { background:#18181b; color:#fff; border-color:#18181b; }
-    .row { display:flex; gap:8px; margin-top:10px; }
-    .row button { flex:1; }
     .status { margin:12px 0; border-radius:7px; padding:9px 10px; background:#f4f4f5; color:#3f3f46; overflow-wrap:anywhere; }
     .status.error { background:#fef2f2; color:#991b1b; }
     .status.success { background:#f0fdf4; color:#166534; }
-    .summary { border:1px solid #e4e4e7; background:white; border-radius:7px; padding:10px; max-height:180px; overflow:auto; }
-    .summary h2 { margin:0 0 7px; font-size:13px; }
-    .batch { border-top:1px solid #e4e4e7; padding:7px 0; }
-    .batch:first-of-type { border-top:0; }
-    .batch strong { display:block; }
-    .batch small { color:#71717a; }
     .note { font-size:11px; color:#71717a; }
   </style>
 </head>
 <body>
   <h1>Scrapper</h1>
-  <p>Capture Full Label Review data and import new batches to your backend.</p>
+  <p>Capture the currently open episode workboard. Importing and video saving run automatically.</p>
 
-  <label for="batch-hint">Batch code fallback (only if the page doesn’t show it)</label>
-  <input id="batch-hint" placeholder="Example: MC1970" autocomplete="off">
+  <button id="capture-submit">Capture workboard</button>
+  <div id="status" class="status" role="status">Ready. Open a workboard with its video and timed segments.</div>
 
-  <label for="admin-secret">Backend admin secret (used for real imports; not saved)</label>
-  <input id="admin-secret" type="password" autocomplete="off" spellcheck="false">
-
-  <div class="row"><button id="capture" class="primary">Capture current page</button></div>
-  <div class="row"><button id="save-videos" class="primary">Download videos to backend</button></div>
-  <div id="status" class="status" role="status">Capture the source switchboard, episode list, or workboard.</div>
-
-  <section class="summary" aria-live="polite">
-    <h2 id="queue-title">Capture queue</h2>
-    <div id="queue-list">No captured pages yet.</div>
-  </section>
-
-  <div class="row">
-    <button id="upload" class="primary">Import new batches + download videos</button>
-    <button id="clear">Clear</button>
-  </div>
-  <p class="note">This imports new batch metadata into the backend database and starts downloading those batches’ captured videos into temp_uploads/videos. The admin secret is sent with the request and is not stored.</p>
+  <p class="note">Each episode uses its media ID to stay distinct, even when task labels or batches repeat.</p>
   <script src="popup.js"></script>
 </body>
 </html>

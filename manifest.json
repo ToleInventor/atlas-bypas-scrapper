@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Scrapper - Temporary FLR Capture",
   "version": "0.1.0",
-  "description": "Read-only Full Label Review page capture for local testing.",
-  "permissions": ["activeTab", "storage", "tabs"],
+  "description": "Capture only Full Label Review workboards and save their data to the local backend.",
+  "permissions": ["activeTab", "storage", "tabs", "scripting"],
   "host_permissions": [
     "https://audit.atlascapture.io/*",
     "http://localhost:5000/*",
