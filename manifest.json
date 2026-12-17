@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Scrapper - Temporary FLR Capture",
+  "version": "0.1.0",
+  "description": "Read-only Full Label Review page capture for local testing.",
+  "permissions": ["activeTab", "storage", "tabs"],
+  "host_permissions": [
+    "https://audit.atlascapture.io/*",
+    "http://localhost:5000/*",
+    "http://127.0.0.1:5000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Scrapper"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://audit.atlascapture.io/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
