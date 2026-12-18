@@ -6,7 +6,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if (message?.type === 'scrapper:save-video') {
-    saveVideoToBackend(message.payload).then(sendResponse).catch((error) => sendResponse({ ok: false, error: error.message }));
+    uploadVideoToB2(message.payload).then(sendResponse).catch((error) => sendResponse({ ok: false, error: error.message }));
     return true;
   }
 });
@@ -22,7 +22,7 @@ async function importBatch(payload) {
   return { ok: true, result: data };
 }
 
-async function saveVideoToBackend(payload) {
+async function uploadVideoToB2(payload) {
   const response = await fetch(`${BACKEND}/temp-upload/video`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

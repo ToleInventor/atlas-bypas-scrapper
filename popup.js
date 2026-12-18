@@ -55,8 +55,7 @@ async function captureAndSubmitWorkboard() {
       pay_cents: Number.isInteger(episode.pay_cents) ? episode.pay_cents : 295
     };
     setStatus(`Uploading episode ${mediaId} and saving its video…`);
-    const [importResult, videoResult] = await Promise.allSettled([
-      chrome.runtime.sendMessage({
+    const importResult = await chrome.runtime.sendMessage({
         type: 'scrapper:real-import',
         payload: {
           batch,
@@ -65,14 +64,15 @@ async function captureAndSubmitWorkboard() {
             source_task_key: taskKey,
             source_episode_id: mediaId,
             description: episode.description || '',
-            preview_url: episode.preview_url || null,
-            original_url: episode.original_url || null,
+            preview_url: null,
+            original_url: null,
             duration_ms: episode.duration_ms || 0,
             segments: episode.segments
           }]
         }
-      }),
-      chrome.runtime.sendMessage({
+      });
+    if (!importResult?.ok) throw new Error(importResult?.error || 'Episode import failed.');
+    const videoResult = await chrome.runtime.sendMessage({
         type: 'scrapper:save-video',
         payload: {
           video_url: episode.original_url || episode.preview_url,
@@ -90,15 +90,10 @@ async function captureAndSubmitWorkboard() {
           page_url: episode.page_url || '',
           captured_at: episode.captured_at || ''
         }
-      })
-    ]);
-    if (importResult.status === 'rejected') throw new Error(`Episode upload failed: ${importResult.reason?.message || importResult.reason}`);
-    if (!importResult.value?.ok) throw new Error(importResult.value?.error || `Episode upload failed for ${mediaId}`);
-    if (videoResult.status === 'rejected') throw new Error(`Video save failed: ${videoResult.reason?.message || videoResult.reason}`);
-    if (!videoResult.value?.ok) throw new Error(videoResult.value?.error || `Video save failed for ${mediaId}`);
-
-    const backendResult = importResult.value.result || {};
-    const video = videoResult.value.result || {};
+      });
+    if (!videoResult?.ok) throw new Error(videoResult?.error || 'B2 upload failed.');
+    const backendResult = importResult.result || {};
+    const video = videoResult.result || {};
     const taskMessage = backendResult.episodes_skipped_with_history
       ? `Episode ${mediaId} already has saved work; the backend kept it intact.`
       : `Uploaded episode ${mediaId} (${taskKey}).`;
